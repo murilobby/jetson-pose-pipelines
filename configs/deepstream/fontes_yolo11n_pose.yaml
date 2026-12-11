@@ -1,0 +1,17 @@
+# DeepStream com N fontes do MJPEG gravado da C270 (o mesmo arquivo em todas). scripts/deepstream_fontes.py
+nome: fontes_yolo11n_pose
+config_infer: ~/DeepStream-Yolo-Pose/config_infer_yolo11n_pose.txt  # lote 1; para lote N: scripts/engines_lote.sh e --config-infer
+arquivo_capacidade: dados/c270_mjpeg.mkv  # gravado por scripts/grava_camera.py (cena vazia; nunca vai para o git)
+arquivo_carga: dados/c270_mjpeg_30fps_x4.mkv  # o mesmo, 4 vezes, PTS a 30 FPS (repete_mkv.py --vezes 4 --fps 30)
+largura: 1280
+altura: 720
+fps: 30
+decodificador: nvv4l2decoder
+conversor: nvvideoconvert copy-hw=2
+aquecimento_frames: 30  # por fonte, descartados na capacidade
+tegrastats_intervalo_ms: 100
+carga_duracao_s: 180
+carga_descarta_s: 60
+idle_duracao_s: 180
+idle_descarta_s: 5
+saida: resultados/fontes

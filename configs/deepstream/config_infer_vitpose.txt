@@ -1,0 +1,24 @@
+# nvinfer secundário: ViTPose exportado do Transformers (entrada pixel_values 1x3x256x192, saída heatmaps 1x17x64x48), engine
+# FP16 de lote 1. Testado com o usyd-community/vitpose-base-simple e com um ViTPose-S plus ajustado que não é público.
+# Roda em cada pessoa do detector (gie 1, classe 0), na caixa já ampliada pelo parser (proporção 3:4, margem 1,25), sem manter
+# a proporção (a caixa já tem 3:4). Pré-processamento do VitPoseImageProcessor: RGB, (x/255 − média) / desvio do ImageNet;
+# o nvinfer só aceita um fator de escala, então 1/(0,226 × 255) com as médias por canal.
+# Saída crua nos metadados (output-tensor-meta=1); os keypoints saem dos heatmaps no Python (jetpose.pose.heatmaps).
+[property]
+gpu-id=0
+model-engine-file=../../modelos/vitpose_fp16.engine
+batch-size=1
+network-mode=2
+process-mode=2
+network-type=100
+output-tensor-meta=1
+gie-unique-id=2
+operate-on-gie-id=1
+operate-on-class-ids=0
+model-color-format=0
+net-scale-factor=0.017352074
+offsets=123.675;116.28;103.53
+maintain-aspect-ratio=0
+scaling-filter=1
+input-object-min-width=8
+input-object-min-height=8

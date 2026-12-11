@@ -1,0 +1,11 @@
+condicao,pipeline,execucoes,fps,frames_perdidos,lat_p50_ms,lat_p95_ms,cpu_nucleos,gpu_pct,potencia_w,mj_por_frame,ram_mb
+camera_1_pessoa,opencv_pt,3,20.9,798,215.5,230.5,0.98,57.0,6.93,332.0,3406.0
+camera_1_pessoa,deepstream,3,29.8,0,55.2,59.4,0.28,42.0,6.02,202.0,2892.0
+camera_1_pessoa,gst_cpu,3,29.8,0,78.9,82.8,1.12,33.0,6.28,211.0,3331.0
+camera_1_pessoa,gst_hw,3,29.8,0,65.3,69.4,0.62,39.0,6.23,209.0,3336.0
+camera_1_pessoa,opencv_engine,3,29.9,0,69.9,116.2,0.71,49.0,6.29,211.0,3300.0
+camera_1_pessoa,opencv_engine_buf1,3,14.8,1350,72.8,77.1,0.47,22.0,5.48,370.0,3297.0
+camera_cena_vazia,opencv_pt,3,22.9,3734,196.4,211.5,0.97,61.0,7.07,309.0,3347.0
+camera_cena_vazia,deepstream,3,29.8,0,54.9,58.9,0.27,44.0,6.0,201.0,2818.0
+camera_cena_vazia,gst_cpu,3,29.8,0,75.1,79.3,1.01,42.0,6.22,209.0,3257.0
+camera_cena_vazia,gst_hw,3,29.8,0,61.6,65.8,0.52,40.0,6.17,207.0,3259.0

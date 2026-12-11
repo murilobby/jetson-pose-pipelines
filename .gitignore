@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# modelos, gravações e saídas das medições ficam fora do git
+/modelos/
+/dados/
+/resultados/*/
+*.pt
+*.onnx
+*.engine
+*.so
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.npz
+*.zip
+
+.vscode/
+.idea/

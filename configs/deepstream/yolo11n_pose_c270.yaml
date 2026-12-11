@@ -1,0 +1,19 @@
+# DeepStream 7.1: C270 MJPEG -> decodificador NVIDIA -> nvstreammux -> nvinfer (YOLO11n-pose) -> appsink
+nome: deepstream
+pipeline: deepstream
+duracao_s: 30
+aquecimento_frames: 30
+saida: resultados
+tegrastats_intervalo_ms: 250
+camera:
+  dispositivo: /dev/video0
+  largura: 1280
+  altura: 720
+  fps: 30
+  exposure_auto_priority: 0  # fixado no início e restaurado no fim ; null = não mexe; 1 = padrão da C270
+deepstream:
+  # Copiar configs/deepstream/config_infer_yolo11n_pose.txt para a pasta do DeepStream-Yolo-Pose:
+  # os caminhos dentro dele são relativos a essa pasta.
+  config_infer: ~/DeepStream-Yolo-Pose/config_infer_yolo11n_pose.txt
+  decodificador: nvv4l2decoder  # ou nvjpegdec
+  conversor: nvvideoconvert copy-hw=2  # copy-hw=2: correção para DeepStream 7.1 no JetPack 6.2

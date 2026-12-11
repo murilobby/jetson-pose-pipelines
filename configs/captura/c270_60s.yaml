@@ -1,0 +1,10 @@
+# Grava 60 s do MJPEG da C270 sem recodificar (para a vazão máxima de cada pipeline: roda_pipeline.py --arquivo).
+# Cena SEM pessoas. O arquivo nunca vai para o repositório.
+nome: c270_mjpeg
+dispositivo: /dev/video0
+largura: 1280
+altura: 720
+fps: 30
+segundos: 60
+exposure_auto_priority: 0  # fixado durante a gravação e restaurado no fim
+saida: dados

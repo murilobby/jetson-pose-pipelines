@@ -1,0 +1,10 @@
+modelo,origem,entrada,precisao,gpu_ms_mediana,saida_correta,clock
+YOLO11n-pose,Ultralytics (ONNX do DeepStream-Yolo-Pose),640x640,FP16,4.83,sim,fixo 918 MHz
+D-FINE-N,onnx-community/dfine_n_coco-ONNX,640x640,FP16,7.27,sim,automático (918 MHz na janela)
+D-FINE-S,onnx-community/dfine_s_coco-ONNX,640x640,FP16,12.44,sim,automático (918 MHz na janela)
+RT-DETRv2-S,onnx-community/rtdetr_v2_r18vd-ONNX,640x640,FP16,16.9,sim,automático (918 MHz na janela)
+RF-DETR Nano,onnx-community/rfdetr_nano-ONNX,384x384,FP16,7.59,não,automático
+RF-DETR Nano,onnx-community/rfdetr_nano-ONNX,384x384,FP32,17.96,sim,automático
+RF-DETR Nano,onnx-community/rfdetr_nano-ONNX,384x384,mista (backbone FP32),8.91,sim,automático
+RF-DETR Small,onnx-community/rfdetr_small-ONNX,512x512,FP32,33.33,sim,automático
+RF-DETR Small,onnx-community/rfdetr_small-ONNX,512x512,mista (backbone FP32),15.14,sim,automático

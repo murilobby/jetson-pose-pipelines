@@ -1,0 +1,11 @@
+clock,pipeline,execucoes,fps,cpu_nucleos,gpu_pct,potencia_w,mj_por_frame
+clock_fixo_918mhz,opencv_pt,3,25.5,1.04,24.0,9.4,369.0
+clock_fixo_918mhz,deepstream,3,184.3,0.99,94.0,15.05,82.0
+clock_fixo_918mhz,gst_cpu,3,88.7,1.72,46.0,11.48,130.0
+clock_fixo_918mhz,gst_hw,3,102.9,1.04,51.0,11.88,115.0
+clock_fixo_918mhz,opencv_engine,3,62.5,1.02,32.0,10.09,161.0
+clock_automatico,opencv_pt,3,22.9,1.04,63.0,7.04,308.0
+clock_automatico,deepstream,3,183.7,1.19,94.0,14.83,81.0
+clock_automatico,gst_cpu,3,45.1,1.27,65.0,6.85,152.0
+clock_automatico,gst_hw,3,45.1,0.75,64.0,6.76,150.0
+clock_automatico,opencv_engine,3,32.5,0.82,46.0,6.29,194.0

@@ -1,0 +1,26 @@
+# Detector + ViTPose no DeepStream (scripts/deepstream_fontes.py --config configs/deepstream/fontes_detector_vitpose.yaml).
+# Fonte: vídeo H.264 com a pessoa na cena, para o ViTPose rodar. Nada de imagem é gravado; saem só contagens, tempos e potência.
+nome: fontes_detector_vitpose
+config_infer: configs/deepstream/config_infer_rfdetr_nano_misto.txt
+config_secundaria: configs/deepstream/config_infer_vitpose.txt
+fonte_tipo: h264
+arquivo_capacidade: dados/video.mp4
+arquivo_carga: dados/video.mp4  # a carga dura no máximo o tamanho do vídeo (--duracao)
+largura: 1280
+altura: 720
+fps: 30
+decodificador: nvv4l2decoder
+# Detector em 1 de cada intervalo_detector+1 lotes (0 = todo frame) e nvtracker entre o detector e o ViTPose (null = sem).
+# Configs de rastreador do DeepStream 7.1 (só lidas): /opt/nvidia/deepstream/deepstream/samples/configs/deepstream-app/
+# config_tracker_{IOU,NvSORT,NvDCF_perf,NvDCF_max_perf,NvDCF_accuracy}.yml. rastreador_wh: resolução interna (múltiplos de 32).
+intervalo_detector: 0
+rastreador: null
+rastreador_wh: [384, 704]
+conversor: nvvideoconvert copy-hw=2
+aquecimento_frames: 30
+tegrastats_intervalo_ms: 100
+carga_duracao_s: 50
+carga_descarta_s: 10
+idle_duracao_s: 180
+idle_descarta_s: 5
+saida: resultados/fontes_detector_vitpose

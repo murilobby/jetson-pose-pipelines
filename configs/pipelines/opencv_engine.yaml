@@ -1,0 +1,21 @@
+# OpenCV como no ponto de partida, mas com o .engine FP16 (separa o efeito do modelo do efeito do pipeline)
+nome: opencv_engine
+pipeline: baseline
+duracao_s: 30
+aquecimento_frames: 30
+saida: resultados
+tegrastats_intervalo_ms: 250
+camera:
+  dispositivo: /dev/video0
+  largura: 1280
+  altura: 720
+  fps: 30
+  fourcc: MJPG
+  buffers: null  # null = padrão do OpenCV (4 buffers)
+  exposure_auto_priority: 0  # fixado no início e restaurado no fim; null = não mexe; 1 = padrão da C270
+modelo:
+  caminho: modelos/yolo11n-pose.engine
+  imgsz: 640
+  conf: 0.25
+  device: 0
+  half: false

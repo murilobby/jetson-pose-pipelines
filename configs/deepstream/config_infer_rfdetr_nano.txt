@@ -1,0 +1,25 @@
+# nvinfer primário: RF-DETR Nano (onnx-community/rfdetr_nano-ONNX, Apache 2.0, pesos COCO), entrada 384x384, do ONNX com a
+# entrada fixa (scripts/onnx_entrada_fixa.py). Saídas pred_boxes 1x300x4 e logits 1x300x91 (ids do COCO: pessoa = classe 1);
+# pré-processamento /255, sem normalizar.
+# Engine FP16 puro: no TensorRT 10.3 sai errado (confiança 0,12 contra 0,90 no onnxruntime). Use a versão _misto ou _fp32.
+[property]
+gpu-id=0
+model-engine-file=../../modelos/rfdetr_nano_fp16.engine
+batch-size=1
+network-mode=2
+process-mode=1
+network-type=0
+gie-unique-id=1
+model-color-format=0
+net-scale-factor=0.00392156862745098
+maintain-aspect-ratio=0
+scaling-filter=1
+num-detected-classes=1
+cluster-mode=4
+output-blob-names=logits;pred_boxes
+parse-bbox-func-name=NvDsInferParseRFDETRPoseTop1
+custom-lib-path=../../src/deepstream/rtdetr/libnvdsinfer_rtdetr.so
+crop-objects-to-roi-boundary=1
+
+[class-attrs-all]
+pre-cluster-threshold=0.25

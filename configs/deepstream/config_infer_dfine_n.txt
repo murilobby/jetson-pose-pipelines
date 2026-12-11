@@ -1,0 +1,25 @@
+# nvinfer primário: D-FINE-N (onnx-community/dfine_n_coco-ONNX, Apache 2.0, pesos COCO), engine FP16 de lote 1
+# (scripts/trtexec_detectores.sh). Entrada pixel_values 1x3x640x640, saídas logits 1x300x80 e pred_boxes 1x300x4;
+# pré-processamento do RTDetrImageProcessor (640x640 sem manter a proporção, RGB, /255, sem normalizar).
+# Parser Top1: só a caixa de maior confiança (com pesos COCO o D-FINE-N solta ~13 caixas por frame acima de 0,25). Pessoa = classe 0.
+[property]
+gpu-id=0
+model-engine-file=../../modelos/dfine_n_fp16.engine
+batch-size=1
+network-mode=2
+process-mode=1
+network-type=0
+gie-unique-id=1
+model-color-format=0
+net-scale-factor=0.00392156862745098
+maintain-aspect-ratio=0
+scaling-filter=1
+num-detected-classes=1
+cluster-mode=4
+output-blob-names=logits;pred_boxes
+parse-bbox-func-name=NvDsInferParseRTDETRPoseTop1
+custom-lib-path=../../src/deepstream/rtdetr/libnvdsinfer_rtdetr.so
+crop-objects-to-roi-boundary=1
+
+[class-attrs-all]
+pre-cluster-threshold=0.25

@@ -1,0 +1,12 @@
+# exposure_auto_priority fixado no início da aquisição, 0 × 1. Só captura, sem guardar
+# imagem. Rodar uma vez por cena: --cena claro e --cena escuro (câmera coberta).
+nome: exposicao_c270
+dispositivo: /dev/video0
+largura: 1280
+altura: 720
+fps: 30
+aquecimento_s: 4   # descarta a abertura da câmera e o ajuste da exposição automática
+segundos: 15       # janela medida de cada execução
+prioridades: [0, 1]
+repeticoes: 3      # intercaladas: 0, 1, 0, 1, 0, 1
+saida: resultados

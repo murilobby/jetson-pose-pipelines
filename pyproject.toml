@@ -1,0 +1,18 @@
+[project]
+name = "jetpose"
+version = "0.1.0"
+description = "Pipelines de vídeo para pose em tempo real na NVIDIA Jetson Orin Nano: OpenCV, GStreamer e DeepStream, com TensorRT"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+dependencies = ["numpy<2", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

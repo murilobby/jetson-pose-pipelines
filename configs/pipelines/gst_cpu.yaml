@@ -1,0 +1,26 @@
+# GStreamer: v4l2src io-mode=mmap -> jpegdec -> videoscale -> videoconvert (tudo na CPU) -> appsink -> YOLO .engine
+# Igual ao gst_hw, trocando decodificação, redução e conversão de cor por CPU (isola o ganho do hardware).
+nome: gst_cpu
+pipeline: gst_cpu
+duracao_s: 30
+aquecimento_frames: 30
+saida: resultados
+tegrastats_intervalo_ms: 250
+camera:
+  dispositivo: /dev/video0
+  largura: 1280
+  altura: 720
+  fps: 30
+  decodificador: jpegdec
+  fila_max: 1
+  descartar: true
+  saida_largura: 640  # tamanho entregue ao Python (null = 1280x720); os keypoints voltam
+  saida_altura: 360   # para as coordenadas da captura
+  exposure_auto_priority: 0  # fixado no início e restaurado no fim; null = não mexe; 1 = padrão da C270
+modelo:
+  caminho: modelos/yolo11n-pose.engine
+  reserva: modelos/yolo11n-pose.pt
+  imgsz: 640
+  conf: 0.25
+  device: 0
+  half: false
