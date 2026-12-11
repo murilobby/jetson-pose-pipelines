@@ -1,5 +1,6 @@
-import pytest
 from types import SimpleNamespace
+
+import pytest
 
 from jetpose.capture.jpeg_hw import PERIODO_NS, descricao, dimensoes_jpeg, indice_do_pts
 

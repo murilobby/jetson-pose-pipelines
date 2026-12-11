@@ -44,8 +44,8 @@ def test_latencia_desde_captura():
     assert math.isnan(m.latencia_desde_captura(1e6, 1.0))           # relógio diferente
 
 
-def test_config_baseline():
+def test_config_opencv_pt():
     m = _script()
-    cfg = m.carrega_config(RAIZ / "configs" / "pipelines" / "baseline.yaml")
+    cfg = m.carrega_config(RAIZ / "configs" / "pipelines" / "opencv_pt.yaml")
     assert cfg["pipeline"] in m.PIPELINES
     assert cfg["camera"]["fourcc"] == "MJPG" and cfg["modelo"]["imgsz"] == 640

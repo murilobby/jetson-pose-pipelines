@@ -20,7 +20,10 @@ jobs:
       # Os testes não dependem de Jetson, GPU, câmera, GStreamer nem DeepStream.
       # O g++ do Ubuntu compila o parser C++ com um cabeçalho mínimo (tests/cpp).
       - name: Instalar as dependências dos testes
-        run: python -m pip install numpy==1.26.4 pyyaml==6.0.3 pytest==9.2.0
+        run: python -m pip install numpy==1.26.4 pyyaml==6.0.3 pytest==9.2.0 ruff==0.17.6
+
+      - name: Lint
+        run: ruff check .
 
       - name: Rodar os testes
         run: python -m pytest -v

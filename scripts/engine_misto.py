@@ -28,7 +28,7 @@ def escolhe(camadas: Iterable[tuple[str, str]], regex: Sequence[str], tipos: Seq
     return [n for n, t in camadas if t.upper() in tipos_ or any(p.search(n) for p in pads)]
 
 
-def main() -> None:  # VALIDAR-JETSON
+def main() -> None:
     import tensorrt as trt
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

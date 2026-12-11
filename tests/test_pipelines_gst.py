@@ -496,10 +496,10 @@ def test_grava_camera(tmp_path):
 
 def test_configs_opencv_engine():
     m = _script()
-    base = m.carrega_config(RAIZ / "configs" / "pipelines" / "baseline.yaml")
+    base = m.carrega_config(RAIZ / "configs" / "pipelines" / "opencv_pt.yaml")
     eng = m.carrega_config(RAIZ / "configs" / "pipelines" / "opencv_engine.yaml")
     buf1 = m.carrega_config(RAIZ / "configs" / "pipelines" / "opencv_engine_buf1.yaml")
-    assert eng["pipeline"] == buf1["pipeline"] == "baseline" and eng["nome"] != buf1["nome"] != base["nome"]
+    assert eng["pipeline"] == buf1["pipeline"] == "opencv" and eng["nome"] != buf1["nome"] != base["nome"]
     assert eng["modelo"]["caminho"].endswith(".engine") and base["modelo"]["caminho"].endswith(".pt")
     assert eng["camera"] == base["camera"] and buf1["camera"] == {**eng["camera"], "buffers": 1}  # só o buffer muda
     assert eng["modelo"] == buf1["modelo"] == {**base["modelo"], "caminho": eng["modelo"]["caminho"]}

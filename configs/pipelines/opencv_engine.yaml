@@ -1,6 +1,6 @@
 # OpenCV como no ponto de partida, mas com o .engine FP16 (separa o efeito do modelo do efeito do pipeline)
 nome: opencv_engine
-pipeline: baseline
+pipeline: opencv
 duracao_s: 30
 aquecimento_frames: 30
 saida: resultados

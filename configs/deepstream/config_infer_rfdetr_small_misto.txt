@@ -5,7 +5,7 @@
 # Igual ao onnxruntime em 20 imagens de teste (scripts/confere_engine.py) e 15,1 ms só de modelo (FP32: 33,3 ms).
 [property]
 gpu-id=0
-model-engine-file=../../modelos/rfdetr_small_misto_e2.engine
+model-engine-file=../../modelos/rfdetr_small_misto.engine
 batch-size=1
 network-mode=2
 process-mode=1

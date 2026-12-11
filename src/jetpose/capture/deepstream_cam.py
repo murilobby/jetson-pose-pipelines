@@ -113,7 +113,7 @@ def descricao_imagens(config_infer: str | Path, largura: int, altura: int,
             f"{sgie}{APPSINK}")
 
 
-class DeepStreamImagens(PipelineJpegAppsrc):  # VALIDAR-JETSON
+class DeepStreamImagens(PipelineJpegAppsrc):
     """DeepStream sobre imagens JPEG (ex.: frames anotados), para medir a precisão dos keypoints.
     O nvstreammux regrava o PTS: o índice da imagem volta pelo NvDsFrameMeta.buf_pts."""
 

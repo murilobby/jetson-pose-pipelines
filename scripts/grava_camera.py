@@ -49,7 +49,7 @@ def caminhos(cfg: dict[str, Any], agora: datetime) -> tuple[Path, Path]:
     return mkv, meta
 
 
-def grava(descricao: str, espera_s: float) -> float:  # VALIDAR-JETSON
+def grava(descricao: str, espera_s: float) -> float:
     """Roda até o EOS (num-buffers) e devolve a duração em s."""
     import gi
 

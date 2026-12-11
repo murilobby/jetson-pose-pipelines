@@ -121,6 +121,9 @@ tests/               pytest (roda sem Jetson, GPU ou câmera)
 Na Jetson, com JetPack 6.2.1, DeepStream 7.1 (pacote `.deb`), Python 3.10 com PyGObject, `numpy<2`, `pyyaml`, `ultralytics` e o `tensorrt` do JetPack. Os modelos ficam em `modelos/` e as gravações em `dados/`, fora do git.
 
 ```bash
+# engine FP16 do YOLO11n-pose para os pipelines com OpenCV e GStreamer (gera modelos/yolo11n-pose.engine)
+yolo export model=modelos/yolo11n-pose.pt format=engine half=True
+
 # um pipeline com a câmera por 30 s (saída em resultados/<nome>_<data>/)
 python scripts/roda_pipeline.py --config configs/pipelines/gst_hw.yaml
 
@@ -138,18 +141,19 @@ bash scripts/trtexec_detectores.sh
 # RF-DETR: entrada fixa, engine em precisão mista e conferência com o onnxruntime
 python scripts/onnx_entrada_fixa.py onnx modelos/rfdetr_nano_original.onnx modelos/rfdetr_nano_fixo.onnx --forma 1,3,384,384
 python scripts/onnx_entrada_fixa.py ort modelos/rfdetr_nano_fixo.onnx modelos/rfdetr_nano.onnx
-python scripts/engine_misto.py modelos/rfdetr_nano.onnx --saida modelos/rfdetr_nano_misto_e2.engine --fp32-nome '^/backbone'
-python scripts/confere_engine.py modelos/rfdetr_nano.onnx 384 modelos/rfdetr_nano_misto_e2.engine --imagens <pasta com .jpg>
+python scripts/engine_misto.py modelos/rfdetr_nano.onnx --saida modelos/rfdetr_nano_misto.engine --fp32-nome '^/backbone'
+python scripts/confere_engine.py modelos/rfdetr_nano.onnx 384 modelos/rfdetr_nano_misto.engine --imagens <pasta com .jpg>
 ```
 
-O YOLO11n-pose no DeepStream usa o parser do [DeepStream-Yolo-Pose](https://github.com/marcoslucianops/DeepStream-Yolo-Pose); as configs dele estão em `configs/deepstream/config_infer_yolo11n_pose*.txt`.
+O YOLO11n-pose no DeepStream usa o parser do [DeepStream-Yolo-Pose](https://github.com/marcoslucianops/DeepStream-Yolo-Pose); o ONNX sai do `utils/export_yolo11_pose.py` desse repositório e o `nvinfer` gera o engine na primeira execução. As configs estão em `configs/deepstream/config_infer_yolo11n_pose*.txt`, e as de lote 2, 4 e 8 saem do [scripts/engines_lote.sh](scripts/engines_lote.sh).
 
 ## Testes
 
 Os testes cobrem a montagem dos pipelines, a leitura dos metadados por `ctypes`, a conversão do tegrastats, os resumos de tempo e energia, o OKS e o AP como no COCO, a decodificação dos heatmaps e o parser C++, compilado com um cabeçalho mínimo. Rodam sem Jetson, GPU ou câmera, e o GitHub Actions os executa a cada envio.
 
 ```bash
-pip install numpy==1.26.4 pyyaml==6.0.3 pytest==9.2.0
+pip install numpy==1.26.4 pyyaml==6.0.3 pytest==9.2.0 ruff==0.17.6
+ruff check .
 python -m pytest
 ```
 

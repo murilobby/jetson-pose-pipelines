@@ -241,7 +241,7 @@ def le_poses_vitpose(endereco_lote: int | None, gie: int = 2, udp: bool = False,
     return np.stack(kps), np.asarray(confs, np.float32)
 
 
-def carrega_biblioteca(caminho: str = BIBLIOTECA) -> Any:  # VALIDAR-JETSON
+def carrega_biblioteca(caminho: str = BIBLIOTECA) -> Any:
     lib = ctypes.CDLL(caminho)
     lib.gst_buffer_get_nvds_batch_meta.restype = ctypes.c_void_p
     lib.gst_buffer_get_nvds_batch_meta.argtypes = [ctypes.c_void_p]

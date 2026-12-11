@@ -74,8 +74,8 @@ def parse_meminfo(texto: str | None) -> dict[str, int | None]:
 
 
 def modo_energia() -> dict[str, Any]:
-    nome, ident = parse_nvpmodel_q(_cmd(["nvpmodel", "-q"]))  # VALIDAR-JETSON: roda sem sudo?
-    status = _le("/var/lib/nvpmodel/status")  # VALIDAR-JETSON: formato 'pmode:0001 ...'
+    nome, ident = parse_nvpmodel_q(_cmd(["nvpmodel", "-q"]))
+    status = _le("/var/lib/nvpmodel/status")  # formato 'pmode:0001 ...'
     if ident is None and status:
         m = re.search(r"pmode:(\d+)", status)
         ident = int(m.group(1)) if m else None
@@ -88,7 +88,7 @@ def clocks() -> dict[str, Any]:
         nucleo = caminho.split("/")[5]
         khz = _le(caminho)
         cpu[nucleo] = int(khz) // 1000 if khz and khz.isdigit() else None
-    devfreq: dict[str, int | None] = {}  # GPU e outros (no Orin: *.gpu ou *.ga10b) # VALIDAR-JETSON
+    devfreq: dict[str, int | None] = {}  # GPU e outros (no Orin: *.gpu ou *.ga10b)
     for pasta in sorted(glob.glob("/sys/class/devfreq/*")):
         hz = _le(os.path.join(pasta, "cur_freq"))
         devfreq[os.path.basename(pasta)] = int(hz) // 1_000_000 if hz and hz.isdigit() else None

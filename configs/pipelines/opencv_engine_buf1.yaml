@@ -1,6 +1,6 @@
 # OpenCV com o .engine FP16 e CAP_PROP_BUFFERSIZE=1
 nome: opencv_engine_buf1
-pipeline: baseline
+pipeline: opencv
 duracao_s: 30
 aquecimento_frames: 30
 saida: resultados

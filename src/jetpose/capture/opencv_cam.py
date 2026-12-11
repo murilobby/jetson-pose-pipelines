@@ -32,14 +32,14 @@ class CameraOpenCV:
 
         self._cv2 = cv2
         self._arquivo = cfg.arquivo
-        if cfg.arquivo:  # VALIDAR-JETSON
+        if cfg.arquivo:
             cap = cv2.VideoCapture(str(Path(cfg.arquivo).expanduser()))
         else:
             cap = cv2.VideoCapture(cfg.dispositivo, cv2.CAP_V4L2)
         if not cap.isOpened():
             raise RuntimeError(f"o OpenCV não abriu {cfg.arquivo or cfg.dispositivo}")
         if not cfg.arquivo:
-            # FOURCC antes da resolução: senão o driver pode cair em YUYV a 7,5 FPS. # VALIDAR-JETSON
+            # FOURCC antes da resolução: senão o driver pode cair em YUYV a 7,5 FPS.
             cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*cfg.fourcc))
             cap.set(cv2.CAP_PROP_FRAME_WIDTH, cfg.largura)
             cap.set(cv2.CAP_PROP_FRAME_HEIGHT, cfg.altura)
@@ -62,7 +62,7 @@ class CameraOpenCV:
         return bool(self._cap.grab())
 
     def pts_ms(self) -> float:
-        """Timestamp do buffer V4L2 em ms. # VALIDAR-JETSON: deve ser CLOCK_MONOTONIC."""
+        """Timestamp do buffer V4L2 em ms, no relógio monotônico do sistema."""
         return float(self._cap.get(self._cv2.CAP_PROP_POS_MSEC))
 
     def retrieve(self) -> Any:

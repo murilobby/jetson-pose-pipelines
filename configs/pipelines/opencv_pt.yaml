@@ -1,6 +1,6 @@
 # Ponto de partida: cv2.VideoCapture (MJPEG decodificado na CPU) + YOLO11n-pose .pt (FP32)
-nome: baseline
-pipeline: baseline
+nome: opencv_pt
+pipeline: opencv
 duracao_s: 30
 aquecimento_frames: 30
 saida: resultados

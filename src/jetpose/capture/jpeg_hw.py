@@ -64,7 +64,7 @@ class PipelineJpegAppsrc:
         self.tamanho, self._espera_s, self._relogio = tamanho, espera_s, relogio
         self._pipeline, self._src, self._saida, self._Gst = self._monta(descricao_pipeline)
 
-    def _monta(self, descricao_pipeline: str) -> tuple[Any, Any, Any, Any]:  # VALIDAR-JETSON
+    def _monta(self, descricao_pipeline: str) -> tuple[Any, Any, Any, Any]:
         import gi
 
         gi.require_version("Gst", "1.0")
@@ -128,7 +128,7 @@ class PipelineJpegAppsrc:
         self._pipeline.set_state(self._Gst.State.NULL)
 
 
-class DecodificadorJpegHw(PipelineJpegAppsrc):  # VALIDAR-JETSON
+class DecodificadorJpegHw(PipelineJpegAppsrc):
     def __init__(self, decodificador: str, largura: int, altura: int, espera_s: float = 10.0) -> None:
         self.decodificador = decodificador
         super().__init__(descricao(decodificador, largura, altura), (largura, altura), espera_s)

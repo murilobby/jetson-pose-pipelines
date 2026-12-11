@@ -132,7 +132,7 @@ class PipelineGst:
         self.propriedades: dict[str, Any] = {
             "backend": "GStreamer",
             "descricao": descricao,
-            # VALIDAR-JETSON: precisa ser o relógio do sistema (monotônico) para a latência valer.
+            # precisa ser o relógio do sistema (monotônico) para a latência valer.
             "relogio": type(relogio).__name__ if relogio is not None else None,
             "primeiro_pts_valido": self.primeira_amostra.get_buffer().pts != SEM_TIMESTAMP,
         }

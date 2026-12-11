@@ -68,7 +68,7 @@ def metricas(pts_ms: list[float], sequencia: list[int], fps: float) -> dict[str,
             "frames_perdidos_driver": int((np.diff(np.asarray(sequencia, dtype=np.int64)) - 1).clip(min=0).sum())}
 
 
-def captura(cfg: dict[str, Any]) -> list[tuple[float, int]]:  # VALIDAR-JETSON
+def captura(cfg: dict[str, Any]) -> list[tuple[float, int]]:
     """(PTS em ms, nº de sequência do driver) dos frames depois do aquecimento."""
     pipeline = PipelineGst(descricao(cfg))
     pipeline.solta_primeira_amostra()  # buffer do pool da câmera

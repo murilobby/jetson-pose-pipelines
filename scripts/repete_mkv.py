@@ -25,7 +25,7 @@ def pts_repetidos(pts: list[int], vezes: int, fps: float | None = None) -> tuple
     return [p - pts[0] + k * passo for k in range(vezes) for p in pts], periodo
 
 
-def le_jpegs(entrada: Path) -> tuple[list[bytes], list[int], str]:  # VALIDAR-JETSON
+def le_jpegs(entrada: Path) -> tuple[list[bytes], list[int], str]:
     import gi
 
     gi.require_version("Gst", "1.0")
@@ -54,7 +54,7 @@ def le_jpegs(entrada: Path) -> tuple[list[bytes], list[int], str]:  # VALIDAR-JE
     return dados, pts, caps
 
 
-def grava(saida: Path, dados: list[bytes], pts: list[int], periodo: int, caps: str) -> None:  # VALIDAR-JETSON
+def grava(saida: Path, dados: list[bytes], pts: list[int], periodo: int, caps: str) -> None:
     import gi
 
     gi.require_version("Gst", "1.0")

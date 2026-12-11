@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+
 def melhor(logits: np.ndarray, caixas: np.ndarray, classe: int = 1) -> tuple[float, np.ndarray]:
     """Confiança (sigmoide) e caixa (cx, cy, w, h) da query de maior confiança na classe."""
     p = 1.0 / (1.0 + np.exp(-logits[:, classe]))
@@ -25,7 +26,7 @@ def iou_cxcywh(a: np.ndarray, b: np.ndarray) -> float:
     return float(i / u) if u > 0 else 0.0
 
 
-def main() -> None:  # VALIDAR-JETSON
+def main() -> None:
     import cv2
     import onnxruntime as ort
     import tensorrt as trt

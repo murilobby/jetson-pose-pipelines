@@ -170,7 +170,7 @@ def fecha_com_prazo(pipe: Any, prazo_s: float = 15.0) -> bool:
 
 
 def roda(cfg: dict[str, Any], n: int, modo: str, config_infer: str, keypoints: bool = False,
-         caixas: bool = False) -> tuple[dict[str, Any], list, list, dict[str, Any] | None]:  # VALIDAR-JETSON
+         caixas: bool = False) -> tuple[dict[str, Any], list, list, dict[str, Any] | None]:
     from jetpose.capture import nvds_meta
     from jetpose.capture.gst_cam import FimDoStream, PipelineGst, pts_absoluto_ms
 

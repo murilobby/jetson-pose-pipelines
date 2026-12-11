@@ -5,7 +5,7 @@ Uso: python scripts/roda_pipeline.py --config configs/pipelines/gst_hw.yaml [--d
 Com --arquivo (MJPEG gravado da câmera por grava_camera.py), mede a vazão máxima: lê todos os frames o
 mais rápido possível, sem o limite de 30 FPS da câmera, até o fim do arquivo (ou duracao_s); sem
 latência desde a captura e sem mexer nos controles da câmera.
-Pipelines: baseline (OpenCV, MJPEG na CPU), gst_hw (GStreamer + decodificador NVIDIA),
+Pipelines: opencv (OpenCV, MJPEG na CPU), gst_hw (GStreamer + decodificador NVIDIA),
 gst_cpu (GStreamer + jpegdec), deepstream (inferência dentro do pipeline; keypoints lidos dos metadados).
 Nunca salva imagens.
 """
@@ -30,7 +30,7 @@ from jetpose.capture.gst_cam import FimDoStream
 
 MAX_FALHAS_SEGUIDAS = 30
 DECODIFICADORES = {"gst_hw": ("nvv4l2decoder", "nvjpegdec"), "gst_cpu": ("jpegdec",)}
-PIPELINES = ("baseline", *DECODIFICADORES, "deepstream")
+PIPELINES = ("opencv", *DECODIFICADORES, "deepstream")
 
 
 def carrega_config(caminho: str | Path) -> dict[str, Any]:
@@ -45,7 +45,7 @@ def carrega_config(caminho: str | Path) -> dict[str, Any]:
 
 
 def abre_camera(pipeline: str, cam_cfg: dict[str, Any]) -> Any:
-    if pipeline == "baseline":
+    if pipeline == "opencv":
         from jetpose.capture.opencv_cam import CameraOpenCV, ConfigCamera
 
         return CameraOpenCV(ConfigCamera(**cam_cfg))
